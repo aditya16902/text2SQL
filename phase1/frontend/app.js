@@ -1,5 +1,9 @@
-// API Configuration
-const API_BASE_URL = 'http://localhost:8080';
+// API Configuration - automatically detects environment
+const API_BASE_URL = window.location.hostname === 'localhost' 
+    ? 'http://localhost:8080'
+    : `http://${window.location.hostname}:8080`;
+
+console.log('API Base URL:', API_BASE_URL);
 
 // Application State
 let currentUser = null;
@@ -73,6 +77,7 @@ async function loadTables() {
             document.getElementById('tablesList').innerHTML = '<div class="error-message">Failed to load tables</div>';
         }
     } catch (error) {
+        console.error('Load tables error:', error);
         document.getElementById('tablesList').innerHTML = '<div class="error-message">Error loading tables</div>';
     }
 }
@@ -183,6 +188,7 @@ document.getElementById('generateBtn').addEventListener('click', async () => {
             document.getElementById('sqlContainer').innerHTML = '<div class="placeholder">Your SQL query will appear here...</div>';
         }
     } catch (error) {
+        console.error('Generate SQL error:', error);
         const sqlError = document.getElementById('sqlError');
         sqlError.textContent = 'Error generating SQL. Please try again.';
         sqlError.style.display = 'block';
@@ -249,6 +255,7 @@ document.getElementById('executeBtn').addEventListener('click', async () => {
             document.getElementById('resultsContainer').innerHTML = '';
         }
     } catch (error) {
+        console.error('Execute query error:', error);
         const resultsError = document.getElementById('resultsError');
         resultsError.textContent = 'Error executing query. Please try again.';
         resultsError.style.display = 'block';

@@ -1,5 +1,9 @@
-// API Configuration
-const API_BASE_URL = 'http://localhost:8080';
+// API Configuration - automatically detects environment
+const API_BASE_URL = window.location.hostname === 'localhost' 
+    ? 'http://localhost:8080'
+    : `http://${window.location.hostname}:8080`;
+
+console.log('API Base URL:', API_BASE_URL);
 
 // Check if already logged in
 window.addEventListener('DOMContentLoaded', () => {
@@ -52,7 +56,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
             submitBtn.textContent = 'Login';
         }
     } catch (error) {
-        loginError.textContent = 'Connection error. Check if backend is running.';
+        console.error('Login error:', error);
+        loginError.textContent = `Connection error. Backend should be at ${API_BASE_URL}`;
         loginError.style.display = 'block';
         submitBtn.disabled = false;
         submitBtn.textContent = 'Login';
