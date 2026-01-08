@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+backend/venv/
+database/venv/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/*.log
+*.log
+
+# PID files
+.backend.pid
+.frontend.pid
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.old
+*.bak
+
+# Secrets
+*.pem
+*.key
+*api_key*
+*secret*

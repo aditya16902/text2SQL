@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text2SQL - Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="mainScreen" class="screen active">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Text2SQL</h1>
+                <div class="header-right">
+                    <span id="teamName" class="team-badge"></span>
+                    <span id="databaseName" class="db-badge"></span>
+                    <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Available Tables</h2>
+                    <button id="refreshTablesBtn" class="btn-icon" title="Refresh">↻</button>
+                </div>
+                
+                <div id="tablesList" class="tables-list">
+                    <div class="loading">Loading tables...</div>
+                </div>
+                
+                <div id="schemaView" class="schema-view" style="display: none;">
+                    <div class="schema-header">
+                        <h3 id="schemaTableName"></h3>
+                        <button id="closeSchemaBtn" class="btn-icon">×</button>
+                    </div>
+                    <div id="schemaContent" class="schema-content"></div>
+                </div>
+            </aside>
+
+            <!-- Main Panel -->
+            <main class="main-panel">
+                <!-- Model Selection -->
+                <div class="model-selector">
+                    <label>LLM Model:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="model" value="perplexity" checked>
+                            <span>Perplexity</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="model" value="claude">
+                            <span>Claude Sonnet 4</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Query Input -->
+                <div class="query-section">
+                    <h2>Ask a Question</h2>
+                    <textarea 
+                        id="questionInput" 
+                        placeholder="e.g., Show me all customers from New York"
+                        rows="3"
+                    ></textarea>
+                    <button id="generateBtn" class="btn btn-primary">
+                        Generate SQL
+                    </button>
+                </div>
+
+                <!-- Generated SQL -->
+                <div class="sql-section">
+                    <div class="section-header">
+                        <h2>Generated SQL Query</h2>
+                        <div class="sql-actions">
+                            <button id="copyBtn" class="btn btn-secondary" style="display: none;">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div id="sqlContainer" class="sql-container">
+                        <div class="placeholder">Your SQL query will appear here...</div>
+                    </div>
+                    <div id="sqlError" class="error-message" style="display: none;"></div>
+                </div>
+
+                <!-- Editable SQL -->
+                <div id="editSection" class="edit-section" style="display: none;">
+                    <h2>Edit Query (Optional)</h2>
+                    <textarea 
+                        id="sqlEditor" 
+                        rows="6"
+                        placeholder="Edit the SQL query if needed..."
+                    ></textarea>
+                </div>
+
+                <!-- Execute Button -->
+                <div id="executeSection" class="execute-section" style="display: none;">
+                    <button id="executeBtn" class="btn btn-success">
+                        Execute Query
+                    </button>
+                </div>
+
+                <!-- Results -->
+                <div id="resultsSection" class="results-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>Query Results</h2>
+                        <span id="rowCount" class="row-count"></span>
+                    </div>
+                    <div id="resultsContainer" class="results-container"></div>
+                    <div id="resultsError" class="error-message" style="display: none;"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text2SQL - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-box">
+                <h1>Text2SQL</h1>
+                <p class="subtitle">Natural Language to SQL Query Generator</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Team</label>
+                        <select id="username" required>
+                            <option value="">Select your team</option>
+                            <option value="sales">Sales Team</option>
+                            <option value="marketing">Marketing Team</option>
+                            <option value="operations">Operations Team</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    
+                    <div id="loginError" class="error-message" style="display: none;"></div>
+                </form>
+                
+                <div class="hint">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Sales: sales / sales123</p>
+                    <p>Marketing: marketing / marketing123</p>
+                    <p>Operations: operations / operations123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
